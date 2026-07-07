@@ -1,0 +1,1 @@
+"""Admin diagnostics module."""

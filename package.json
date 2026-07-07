@@ -1,0 +1,21 @@
+{
+  "name": "chainops-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Production-ready Web3 AIOps SaaS monorepo with Next.js and FastAPI.",
+  "packageManager": "pnpm@10.12.4",
+  "scripts": {
+    "dev": "pnpm --filter @chainops/web dev",
+    "build": "pnpm --filter @chainops/web build",
+    "lint": "pnpm --filter @chainops/web lint",
+    "typecheck": "pnpm --filter @chainops/web typecheck",
+    "test": "pnpm --filter @chainops/web test",
+    "test:e2e": "pnpm --filter @chainops/web test:e2e",
+    "api:test": "cd apps/api && py -m pytest tests -q",
+    "api:lint": "cd apps/api && py -m ruff check app tests",
+    "api:format": "cd apps/api && py -m ruff format app tests",
+    "api:typecheck": "cd apps/api && py -m mypy app",
+    "screenshots": "pnpm --filter @chainops/web screenshots"
+  }
+}
+

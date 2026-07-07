@@ -1,0 +1,1 @@
+"""Chain event ingestion module."""
