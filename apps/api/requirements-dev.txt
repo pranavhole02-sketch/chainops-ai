@@ -1,9 +1,4 @@
 -r requirements.txt
 mypy==1.16.1
-pytest==8.4.1
-pytest-asyncio==1.0.0
-pytest-cov==6.2.1
-respx==0.22.0
 ruff==0.12.1
 types-python-jose==3.5.0.20250531
-

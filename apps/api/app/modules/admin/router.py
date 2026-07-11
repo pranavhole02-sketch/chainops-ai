@@ -13,7 +13,7 @@ def diagnostics(_: CurrentUser = Depends(get_current_user)) -> dict:
         "redis": "configured",
         "failed_jobs": 0,
         "external_integrations": {
-            "openai": "env-required",
+            "groq": "env-required",
             "crypto_billing": "env-required",
             "chain_provider": "env-required",
         },

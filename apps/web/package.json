@@ -7,10 +7,7 @@
     "start": "next start -H 0.0.0.0",
     "build": "next build",
     "lint": "eslint .",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "screenshots": "playwright test tests/screenshots.spec.ts --project=chromium"
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.1.1",

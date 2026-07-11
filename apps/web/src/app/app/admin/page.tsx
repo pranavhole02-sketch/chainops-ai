@@ -12,7 +12,7 @@ export default function AdminPage() {
     ["Database", "configured"],
     ["Redis", "configured"],
     ["Failed jobs", "0"],
-    ["OpenAI", "env required"],
+    ["Groq", "env required"],
     ["Crypto billing", "env required"]
   ];
   return (

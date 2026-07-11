@@ -1,8 +1,8 @@
 from functools import lru_cache
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -18,17 +18,20 @@ class Settings(BaseSettings):
     auth_cookie_name: str = "chainops_session"
     access_token_minutes: int = 15
     refresh_token_days: int = 30
-    cors_origins: list[str] = ["http://localhost:3000"]
-    openai_api_key: str | None = None
-    openai_model: str = "gpt-4.1-mini"
+    cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
+    groq_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-20b"
+    groq_api_base_url: str = "https://api.groq.com/openai/v1"
     crypto_billing_ethereum_address: str | None = None
     crypto_billing_polygon_address: str | None = None
     crypto_billing_base_address: str | None = None
     alchemy_api_key: str | None = None
-    infura_api_key: str | None = None
     quicknode_url: str | None = None
-    s3_bucket_name: str | None = None
-    aws_region: str = "us-east-1"
+    cloudflare_r2_bucket_name: str | None = None
+    cloudflare_r2_endpoint_url: str | None = None
+    cloudflare_r2_access_key_id: str | None = None
+    cloudflare_r2_secret_access_key: str | None = None
+    cloudflare_r2_public_base_url: str | None = None
     support_email: str = "support@chainops.ai"
     rate_limit_per_minute: int = 120
 
@@ -37,6 +40,15 @@ class Settings(BaseSettings):
     def parse_cors_origins(cls, value: str | list[str]) -> list[str]:
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]
+        return value
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def use_psycopg_driver_for_postgres(cls, value: str) -> str:
+        if value.startswith("postgres://"):
+            return value.replace("postgres://", "postgresql+psycopg://", 1)
+        if value.startswith("postgresql://"):
+            return value.replace("postgresql://", "postgresql+psycopg://", 1)
         return value
 
     @property

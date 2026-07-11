@@ -1,9 +1,10 @@
 import { AutomationRuleBuilder } from "@/components/automation-rule-builder";
 import { PageHeader } from "@/components/page-header";
 import { getAutomationRules } from "@/lib/api/automations";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function AutomationsPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const rules = await getAutomationRules(workspaceId);
   return (
     <>

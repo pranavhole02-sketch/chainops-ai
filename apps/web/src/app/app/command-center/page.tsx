@@ -5,9 +5,10 @@ import { PageHeader } from "@/components/page-header";
 import { RiskMeter } from "@/components/risk-meter";
 import { WalletActivityChart } from "@/components/wallet-activity-chart";
 import { getCommandCenter } from "@/lib/api/workspaces";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function CommandCenterPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const snapshot = await getCommandCenter(workspaceId);
   return (
     <>
@@ -52,4 +53,3 @@ export default async function CommandCenterPage() {
     </>
   );
 }
-

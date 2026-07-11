@@ -1,8 +1,9 @@
 import { AiCopilotPanel } from "@/components/ai-copilot-panel";
 import { PageHeader } from "@/components/page-header";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
-export default function CopilotPage() {
+export default async function CopilotPage() {
+  const workspaceId = await getActiveWorkspaceId();
   return (
     <>
       <PageHeader title="AI Copilot" eyebrow="RAG-powered operations assistant" />
@@ -21,4 +22,3 @@ export default function CopilotPage() {
     </>
   );
 }
-

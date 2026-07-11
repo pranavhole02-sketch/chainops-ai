@@ -1,5 +1,8 @@
 import { apiRequest } from "@/lib/api/client";
 
+const AUTH_COOKIE_NAME = "chainops_session";
+const ACCESS_TOKEN_STORAGE_KEY = "chainops_access_token";
+
 export type AuthSession = {
   workspace_id: string;
   access_token?: string;
@@ -18,24 +21,68 @@ export type SignupPayload = {
   workspace_name: string;
 };
 
-export function login(payload: LoginPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>("/auth/login", {
+function isBrowser() {
+  return typeof window !== "undefined";
+}
+
+function authCookieAttributes() {
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  return `Path=/; SameSite=Lax; Max-Age=${15 * 60}${secure}`;
+}
+
+export function persistAuthSession(session: AuthSession) {
+  if (!isBrowser() || !session.access_token) {
+    return;
+  }
+  window.localStorage.setItem(ACCESS_TOKEN_STORAGE_KEY, session.access_token);
+  document.cookie = `${AUTH_COOKIE_NAME}=${encodeURIComponent(session.access_token)}; ${authCookieAttributes()}`;
+}
+
+export function getStoredAccessToken() {
+  if (!isBrowser()) {
+    return undefined;
+  }
+  return window.localStorage.getItem(ACCESS_TOKEN_STORAGE_KEY) ?? undefined;
+}
+
+export function clearAuthSession() {
+  if (!isBrowser()) {
+    return;
+  }
+  window.localStorage.removeItem(ACCESS_TOKEN_STORAGE_KEY);
+  document.cookie = `${AUTH_COOKIE_NAME}=; Path=/; SameSite=Lax; Max-Age=0`;
+}
+
+export function getCurrentSession(): Promise<AuthSession> {
+  return apiRequest<AuthSession>("/auth/session");
+}
+
+export async function login(payload: LoginPayload): Promise<AuthSession> {
+  const session = await apiRequest<AuthSession>("/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
+  persistAuthSession(session);
+  return session;
 }
 
-export function signup(payload: SignupPayload): Promise<AuthSession> {
-  return apiRequest<AuthSession>("/auth/signup", {
+export async function signup(payload: SignupPayload): Promise<AuthSession> {
+  const session = await apiRequest<AuthSession>("/auth/signup", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
+  persistAuthSession(session);
+  return session;
 }
 
-export function logout(): Promise<{ message: string }> {
-  return apiRequest<{ message: string }>("/auth/logout", {
-    method: "POST"
-  });
+export async function logout(): Promise<{ message: string }> {
+  try {
+    return await apiRequest<{ message: string }>("/auth/logout", {
+      method: "POST"
+    });
+  } finally {
+    clearAuthSession();
+  }
 }

@@ -1,9 +1,10 @@
 import { LearningModuleCard } from "@/components/learning-module-card";
 import { PageHeader } from "@/components/page-header";
 import { getLearning } from "@/lib/api/learning";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function LearningPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const learning = await getLearning(workspaceId);
   return (
     <>
@@ -16,4 +17,3 @@ export default async function LearningPage() {
     </>
   );
 }
-

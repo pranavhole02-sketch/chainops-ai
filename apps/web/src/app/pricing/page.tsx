@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { PricingTable } from "@/components/pricing-table";
+import { fallbackWorkspaceId } from "@/lib/workspace";
 
 export default function PricingPage() {
   return (
@@ -15,9 +16,8 @@ export default function PricingPage() {
             Open App
           </Link>
         </div>
-        <PricingTable />
+        <PricingTable workspaceId={fallbackWorkspaceId} />
       </div>
     </main>
   );
 }
-

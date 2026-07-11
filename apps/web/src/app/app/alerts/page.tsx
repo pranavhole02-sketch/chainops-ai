@@ -2,9 +2,10 @@ import { AlertRuleBuilder } from "@/components/alert-rule-builder";
 import { IncidentSeverityBadge } from "@/components/incident-severity-badge";
 import { PageHeader } from "@/components/page-header";
 import { getAlertRules } from "@/lib/api/alerts";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function AlertsPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const rules = await getAlertRules(workspaceId);
   return (
     <>
@@ -29,4 +30,3 @@ export default async function AlertsPage() {
     </>
   );
 }
-

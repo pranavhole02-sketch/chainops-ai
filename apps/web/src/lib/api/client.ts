@@ -1,4 +1,5 @@
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000/api/v1";
+const ACCESS_TOKEN_STORAGE_KEY = "chainops_access_token";
 
 export class ApiError extends Error {
   constructor(
@@ -27,6 +28,12 @@ async function buildHeaders(headers?: HeadersInit): Promise<Headers> {
   const cookieHeader = await getServerCookieHeader();
   if (cookieHeader && !nextHeaders.has("Cookie")) {
     nextHeaders.set("Cookie", cookieHeader);
+  }
+  if (typeof window !== "undefined" && !nextHeaders.has("Authorization")) {
+    const token = window.localStorage.getItem(ACCESS_TOKEN_STORAGE_KEY);
+    if (token) {
+      nextHeaders.set("Authorization", `Bearer ${token}`);
+    }
   }
   return nextHeaders;
 }

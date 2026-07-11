@@ -1,6 +1,6 @@
 import type { CommandCenterSnapshot, IncidentSummary, WalletSummary } from "@/lib/types";
 
-export const workspaceId = process.env.NEXT_PUBLIC_DEMO_WORKSPACE_ID ?? "demo-workspace";
+export const workspaceId = "workspace-primary";
 
 export const commandCenterSnapshot: CommandCenterSnapshot = {
   workspace_id: workspaceId,
@@ -88,4 +88,3 @@ export const learningModules = [
   "Production AI Reliability",
   "AI Cost and Latency Optimization"
 ];
-

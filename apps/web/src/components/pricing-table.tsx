@@ -9,7 +9,6 @@ import {
   type CryptoVerification,
   verifyCryptoPayment
 } from "@/lib/api/billing";
-import { workspaceId } from "@/lib/demo-data";
 
 const plans = [
   { name: "Free", price: "$0", points: ["2 wallets", "1 monitor", "10 AI questions", "7-day retention"] },
@@ -17,7 +16,7 @@ const plans = [
   { name: "Startup", price: "$199", points: ["100 wallets", "25 monitors", "2,000 AI questions", "Advanced automations"] }
 ];
 
-export function PricingTable() {
+export function PricingTable({ workspaceId }: { workspaceId: string }) {
   const [invoice, setInvoice] = useState<CryptoInvoice | null>(null);
   const [invoiceStatus, setInvoiceStatus] = useState<string | null>(null);
   const [verification, setVerification] = useState<CryptoVerification | null>(null);

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { IncidentSeverityBadge } from "@/components/incident-severity-badge";
 import { PageHeader } from "@/components/page-header";
 import { getWallets } from "@/lib/api/wallets";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function WalletsPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const wallets = await getWallets(workspaceId);
   return (
     <>
@@ -31,4 +32,3 @@ export default async function WalletsPage() {
     </>
   );
 }
-

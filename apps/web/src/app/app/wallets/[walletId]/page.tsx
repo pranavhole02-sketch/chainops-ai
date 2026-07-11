@@ -2,10 +2,11 @@ import { PageHeader } from "@/components/page-header";
 import { RiskMeter } from "@/components/risk-meter";
 import { TokenHoldingsTable } from "@/components/token-holdings-table";
 import { getWallet, getWalletRisk } from "@/lib/api/wallets";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function WalletDetailPage({ params }: { params: Promise<{ walletId: string }> }) {
   const { walletId } = await params;
+  const workspaceId = await getActiveWorkspaceId();
   const [wallet, risk] = await Promise.all([getWallet(workspaceId, walletId), getWalletRisk(workspaceId, walletId)]);
   return (
     <>
@@ -17,4 +18,3 @@ export default async function WalletDetailPage({ params }: { params: Promise<{ w
     </>
   );
 }
-

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { IncidentSeverityBadge } from "@/components/incident-severity-badge";
 import { PageHeader } from "@/components/page-header";
 import { getIncidents } from "@/lib/api/incidents";
-import { workspaceId } from "@/lib/demo-data";
+import { getActiveWorkspaceId } from "@/lib/workspace";
 
 export default async function IncidentsPage() {
+  const workspaceId = await getActiveWorkspaceId();
   const incidents = await getIncidents(workspaceId);
   return (
     <>
@@ -29,4 +30,3 @@ export default async function IncidentsPage() {
     </>
   );
 }
-

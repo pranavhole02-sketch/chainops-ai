@@ -1,6 +1,6 @@
 import { WalletConnectionPanel } from "@/components/wallet-connection-panel";
 import { PageHeader } from "@/components/page-header";
-import { workspaceId as fallbackWorkspaceId } from "@/lib/demo-data";
+import { fallbackWorkspaceId } from "@/lib/workspace";
 
 export default async function OnboardingPage({
   searchParams
