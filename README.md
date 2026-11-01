@@ -1,8 +1,26 @@
 # ChainOps AI
 
-Production-ready Web3 AIOps SaaS for wallet-risk monitoring, RPC/API health checks, incident response, AI investigation, RAG runbooks, alerts, automations, billing, and admin diagnostics.
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-ChainOps AI does not execute trades, custody funds, manage private keys, or provide buy/sell/hold recommendations.
+**Production-ready Web3 AIOps SaaS** for wallet-risk monitoring, RPC/API health checks, incident response, AI investigation, RAG runbooks, alerts, automations, billing and admin diagnostics.
+
+> ChainOps AI does not execute trades, custody funds, manage private keys, or provide buy/sell/hold recommendations.
+
+## Highlights
+
+| Area | What it does |
+|---|---|
+| **Wallet risk** | Monitors watched wallets and scores their risk context |
+| **Incidents** | Timeline and runbook-driven incident response |
+| **AI Copilot** | Evidence-backed investigation grounded in RAG runbooks |
+| **Automations** | Approval-safe automation builder |
+| **Billing** | Crypto invoice pricing and payment verification |
+| **Diagnostics** | Admin view of API, workers, integrations and failed jobs |
 
 ## Screenshots
 
@@ -159,4 +177,3 @@ CLOUDFLARE_R2_PUBLIC_BASE_URL=
 - [Deployment](docs/deployment.md)
 - [Runbooks](docs/runbooks.md)
 - [Sales Positioning](docs/sales.md)
-# cryptoAi
